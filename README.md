@@ -68,7 +68,7 @@ The application adapts seamlessly across different screen sizes:
 
 1. **Clone the repository**
    ```bash
-   git clone <repository-url>
+   git clone https://github.com/kaushalx18/Shipvyom-Assignment
    cd shipment-dashboard
    ```
 
