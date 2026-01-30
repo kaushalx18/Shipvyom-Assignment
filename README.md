@@ -1,70 +1,204 @@
-# Getting Started with Create React App
+# Shipment Status Dashboard
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A modern, responsive React.js application for tracking and managing logistics shipments. Built as part of a technical assessment for a Frontend Intern position at a leading logistics courier service.
 
-## Available Scripts
+## 🚀 Features
 
-In the project directory, you can run:
+### Core Functionality
+- **Real-time Shipment Tracking**: Display shipment status with visual indicators
+- **Interactive Dashboard**: Clean, intuitive interface for operations teams
+- **Responsive Design**: Optimized for desktop, tablet, and mobile devices
+- **Status Filtering**: Filter shipments by status (Pending, In Transit, Out for Delivery, Delivered, Cancelled)
+- **Smart Sorting**: Sort by tracking number, status, estimated delivery, or sender
+- **Detailed View**: Expandable cards showing comprehensive shipment information
 
-### `npm start`
+### Technical Features
+- **Mock API Integration**: Simulated network requests with loading states
+- **Error Handling**: Graceful error handling with retry functionality
+- **Loading States**: Professional loading indicators during data fetch
+- **Accessibility**: ARIA labels and keyboard navigation support
+- **Modern CSS**: Clean styling with hover effects and animations
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## 📦 Shipment Data Structure
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+Each shipment contains the following information:
+- **ID**: Unique identifier
+- **Tracking Number**: Unique tracking code (e.g., "LS2024001")
+- **Status**: Current shipment status with color coding
+- **Last Location**: Current or last known location
+- **Estimated Delivery**: Expected delivery date
+- **Sender**: Origin facility or company
+- **Receiver**: Destination recipient
+- **Description**: Package contents description
 
-### `npm test`
+## 🎨 Status Color Coding
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+- **Delivered**: Green (#28a745) - Package successfully delivered
+- **In Transit**: Orange (#fd7e14) - Package in movement
+- **Out for Delivery**: Blue (#17a2b8) - Package out for final delivery
+- **Pending**: Yellow (#ffc107) - Package awaiting processing
+- **Cancelled**: Gray (#6c757d) - Shipment cancelled
 
-### `npm run build`
+## 🛠️ Technology Stack
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+- **Framework**: React.js (Create React App)
+- **Styling**: Modern CSS with CSS Grid and Flexbox
+- **State Management**: React Hooks (useState, useEffect)
+- **Data Handling**: Mock API with Promise-based async operations
+- **Version Control**: Git with clear commit history
+- **Browser Support**: Modern browsers (Chrome, Firefox, Edge, Safari)
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## 📱 Responsive Design
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+The application adapts seamlessly across different screen sizes:
 
-### `npm run eject`
+- **Mobile (< 768px)**: Single column layout, stacked controls
+- **Tablet (768px - 1024px)**: Two-column grid, optimized touch targets
+- **Desktop (> 1024px)**: Multi-column grid, enhanced spacing
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## 🚀 Getting Started
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+### Prerequisites
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+- Node.js (version 14 or higher)
+- npm or yarn package manager
+- Modern web browser
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+### Installation
 
-## Learn More
+1. **Clone the repository**
+   ```bash
+   git clone <repository-url>
+   cd shipment-dashboard
+   ```
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+2. **Install dependencies**
+   ```bash
+   npm install
+   ```
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+3. **Start the development server**
+   ```bash
+   npm start
+   ```
 
-### Code Splitting
+4. **Open your browser**
+   Navigate to [http://localhost:3000](http://localhost:3000)
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+### Available Scripts
 
-### Analyzing the Bundle Size
+- `npm start` - Runs the app in development mode
+- `npm test` - Launches the test runner
+- `npm run build` - Builds the app for production
+- `npm run eject` - Ejects from Create React App (one-way operation)
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+## 📁 Project Structure
 
-### Making a Progressive Web App
+```
+shipment-dashboard/
+├── public/
+│   ├── index.html
+│   └── ...
+├── src/
+│   ├── components/
+│   │   ├── ShipmentDashboard.js    # Main dashboard component
+│   │   ├── ShipmentDashboard.css   # Dashboard styles
+│   │   ├── ShipmentCard.js         # Individual shipment card
+│   │   └── ShipmentCard.css        # Card component styles
+│   ├── data/
+│   │   └── mockShipments.js        # Mock data and API simulation
+│   ├── App.js                      # Root application component
+│   ├── App.css                     # Global application styles
+│   └── index.js                    # Application entry point
+├── package.json
+└── README.md
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+## 🎯 Design Decisions
 
-### Advanced Configuration
+### Component Architecture
+- **Separation of Concerns**: Dashboard logic separated from card presentation
+- **Reusable Components**: ShipmentCard can be used in different contexts
+- **Single Responsibility**: Each component has a clear, focused purpose
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+### State Management
+- **Local State**: Used React hooks for component-level state management
+- **Derived State**: Filtering and sorting computed from base shipment data
+- **Error Boundaries**: Graceful error handling with user-friendly messages
 
-### Deployment
+### Styling Approach
+- **CSS Modules Alternative**: Separate CSS files for component isolation
+- **Mobile-First**: Responsive design starting from mobile breakpoints
+- **Accessibility**: Focus states, ARIA labels, and semantic HTML
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+### Data Handling
+- **Mock API**: Simulates real-world API behavior with delays and error states
+- **Promise-based**: Async/await pattern for clean asynchronous code
+- **Error Simulation**: 10% chance of API failure to test error handling
 
-### `npm run build` fails to minify
+## 🔧 Customization
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+### Adding New Shipment Statuses
+1. Update the mock data in `src/data/mockShipments.js`
+2. Add color mapping in `ShipmentCard.js` `getStatusColor()` function
+3. Update CSS if needed for new status styling
+
+### Modifying API Behavior
+- Adjust delay timing in `fetchShipments()` function
+- Change error probability for testing
+- Add new mock shipment data
+
+### Styling Customization
+- Modify CSS custom properties for theme colors
+- Adjust breakpoints in media queries
+- Update component-specific styles in respective CSS files
+
+## 🚧 Future Enhancements
+
+### Potential Features
+- **Real API Integration**: Connect to actual logistics API
+- **Advanced Filtering**: Date range, location-based filters
+- **Search Functionality**: Search by tracking number or recipient
+- **Export Capabilities**: CSV/PDF export of shipment data
+- **Real-time Updates**: WebSocket integration for live updates
+- **User Authentication**: Role-based access control
+- **Notifications**: Push notifications for status changes
+
+### Technical Improvements
+- **TypeScript**: Add type safety and better developer experience
+- **Testing**: Unit tests with Jest and React Testing Library
+- **Performance**: Virtual scrolling for large datasets
+- **PWA**: Progressive Web App capabilities
+- **Internationalization**: Multi-language support
+
+## 🐛 Known Issues
+
+- Mock API occasionally fails (by design) - use retry button
+- Date formatting assumes US locale
+- No persistence - data resets on page refresh
+
+## 📝 Development Notes
+
+### Challenges Faced
+1. **Responsive Design**: Ensuring optimal layout across all device sizes
+2. **State Management**: Coordinating filtering, sorting, and loading states
+3. **Error Handling**: Creating user-friendly error experiences
+4. **Performance**: Optimizing re-renders during filtering/sorting
+
+### Solutions Implemented
+1. **CSS Grid/Flexbox**: Flexible layouts that adapt to screen size
+2. **useEffect Dependencies**: Proper dependency arrays for state synchronization
+3. **Error Boundaries**: Graceful degradation with retry mechanisms
+4. **Memoization Opportunities**: Identified areas for future optimization
+
+## 📄 License
+
+This project is created for educational and assessment purposes.
+
+## 👥 Contact
+
+For questions about this technical assessment, please contact the development team.
+
+---
+
+**Built with ❤️ for logistics excellence**

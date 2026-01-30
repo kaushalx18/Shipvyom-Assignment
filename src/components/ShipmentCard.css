@@ -1,0 +1,159 @@
+.shipment-card {
+  background: #ffffff;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 16px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: box-shadow 0.3s ease, transform 0.2s ease;
+}
+
+.shipment-card:hover {
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+  transform: translateY(-2px);
+}
+
+.shipment-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.tracking-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.tracking-number {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #2c3e50;
+  margin: 0;
+}
+
+.status-badge {
+  color: white;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.details-button {
+  background: #007bff;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: background-color 0.3s ease;
+}
+
+.details-button:hover {
+  background: #0056b3;
+}
+
+.details-button:focus {
+  outline: 2px solid #007bff;
+  outline-offset: 2px;
+}
+
+.shipment-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.shipment-info {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.info-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.info-label {
+  font-weight: 600;
+  color: #495057;
+  font-size: 0.875rem;
+}
+
+.info-value {
+  color: #212529;
+  font-size: 0.95rem;
+}
+
+.shipment-details {
+  border-top: 1px solid #e9ecef;
+  padding-top: 16px;
+  animation: slideDown 0.3s ease-out;
+}
+
+.details-section h4 {
+  margin: 0 0 12px 0;
+  color: #2c3e50;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Tablet styles */
+@media (min-width: 768px) {
+  .shipment-info {
+    grid-template-columns: 1fr 1fr;
+  }
+  
+  .info-item {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+  
+  .info-label {
+    flex: 0 0 40%;
+  }
+  
+  .info-value {
+    flex: 1;
+    text-align: right;
+  }
+}
+
+/* Desktop styles */
+@media (min-width: 1024px) {
+  .shipment-card {
+    padding: 24px;
+  }
+  
+  .tracking-number {
+    font-size: 1.375rem;
+  }
+  
+  .shipment-info {
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+}
